@@ -57,7 +57,13 @@ The main endpoints are:
 
 Payment requests require an `Idempotency-Key` header. Repeating a request with the same key returns the original payment result; use a new key for a deliberate retry after a decline. Payment accepts any non-empty method name. Sending `FAIL` simulates a declined payment; a declined booking stays held and can be retried or cancelled.
 
-Interactive API docs are available at `http://localhost:8080/swagger-ui.html`; the OpenAPI document is at `/v3/api-docs`.
+## Swagger / OpenAPI
+
+Start the application with `mvn spring-boot:run`, then open **[Swagger UI](http://localhost:8080/swagger-ui.html)** in your browser. Expand an endpoint to inspect its parameters and request schema, choose **Try it out**, enter the values, and select **Execute** to send the request to the running service.
+
+The generated OpenAPI 3 JSON document is available at `http://localhost:8080/v3/api-docs`.
+
+For the payment endpoint (`POST /api/bookings/{id}/payments`), include an `Idempotency-Key` header. Reuse the same key to safely replay a request and receive its original result; use a new key for a new payment attempt.
 
 The H2 console is available at `http://localhost:8080/h2-console` with JDBC URL `jdbc:h2:mem:hotelbooking`, username `sa`, and a blank password.
 
